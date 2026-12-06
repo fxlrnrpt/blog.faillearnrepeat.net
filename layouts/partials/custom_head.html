@@ -5,7 +5,7 @@
      faillearnrepeat.net URL. */}}
 <link rel="canonical" href="{{ .Permalink }}" />
 
-{{/* Keep the home-page portrait compact beside the introduction. */}}
+{{/* Home-page specific styling (portrait and blog section caption). */}}
 {{ if .IsHome }}
 <style>
   .author-photo {
@@ -15,6 +15,22 @@
     margin: 0 0 1rem 1.25rem;
     border-radius: 50%;
     object-fit: cover;
+  }
+
+  .blog-heading {
+    margin-bottom: 0.15rem;
+  }
+
+  .blog-caption {
+    margin: 0 0 1rem;
+    font-size: 0.8em;
+    color: #666;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .blog-caption {
+      color: #aaa;
+    }
   }
 </style>
 {{ end }}

@@ -1,6 +1,14 @@
 {{ define "main" }}
 <content>
   {{ .Content }}
+
+  <!-- <h3>Selected Publications</h3> -->
+
+  <h3 class="blog-heading">Blog</h3>
+  <p class="blog-caption">
+    Subscribe via <a href="./index.xml">RSS</a> or
+    <a href="https://newsletter.faillearnrepeat.net/">email</a>
+  </p>
   <ul class="blog-posts">
     {{ range (where .Site.RegularPages "Section" "blog") }}
     <li>
