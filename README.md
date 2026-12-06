@@ -34,13 +34,20 @@ Cloudflare Pages is configured with:
 
 ## Structure
 
-- `hugo.yaml` — site config (theme, menu, Google Analytics, params).
-- `content/_index.md` — home page intro; the post list is generated below it.
+- `hugo.yaml` — site config (theme, Google Analytics, params).
+- `content/_index.md` — home page intro; Selected Publications, News, and Blog
+  sections are rendered below it.
+- `data/publications.yaml` — structured list of Selected Publications shown on
+  the home page (supports `url`, `links`, and inline Markdown links).
+- `data/news.yaml` — dated News items shown on the home page (supports inline
+  Markdown links in `text`).
 - `content/blog/<slug>/index.md` — one page bundle per post (`title`, `date`,
-  `description`); post URLs are `/blog/<slug>/`.
-- `layouts/` — overrides: `index.html` (home = intro + posts grouped by year),
-  `partials/custom_head.html` (Analytics, production only),
-  `partials/footer.html` (CC BY-NC-SA + RSS).
+  `description`, optional `hideFromHome: true`); post URLs are `/blog/<slug>/`.
+- `layouts/` — overrides: `index.html` (home = intro, Selected Publications,
+  News, filtered Blog list + link to `/blog/`), `blog/list.html` (dedicated
+  `/blog/` page showing all posts), `partials/post_item.html` (shared post row),
+  `partials/custom_head.html` (canonical, custom styles, Analytics in
+  production), `partials/footer.html` (CC BY-NC-SA + RSS).
 - `static/_redirects` — path redirects applied by Cloudflare Pages.
 
 ## Writing a post
@@ -52,6 +59,7 @@ Create `content/blog/my-post/index.md`:
 title: My post title
 date: 2026-07-07
 description: One-line summary used for the meta description.
+hideFromHome: false # optional; set to true to show only on /blog/
 ---
 ```
 

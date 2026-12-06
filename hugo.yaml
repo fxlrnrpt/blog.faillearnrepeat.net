@@ -14,7 +14,7 @@ services:
     ID: "G-4B4QT8F1PR" # GA4 — carried over from the old HugoBlox config
 
 params:
-  description: "F#%kups and revelations in tech and life"
+  description: "AI research & engineering diary sponsored by life-long stochastic gradient descent"
   dateFormat: "Jan 02, 2006" # used by the home page and /blog/ list
   favicon: "images/favicon.png"
 

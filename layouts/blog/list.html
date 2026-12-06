@@ -1,0 +1,16 @@
+{{ define "main" }}
+<content>
+  <h3 class="section-heading">{{ .Title }}</h3>
+  <p class="section-caption">
+    Subscribe via <a href='{{ "index.xml" | relURL }}'>RSS</a> or
+    <a href="https://newsletter.faillearnrepeat.net/">email</a>
+  </p>
+  <ul class="blog-posts">
+    {{ range .Pages }}
+      {{ partial "post_item.html" . }}
+    {{ else }}
+    <li>No posts yet</li>
+    {{ end }}
+  </ul>
+</content>
+{{ end }}

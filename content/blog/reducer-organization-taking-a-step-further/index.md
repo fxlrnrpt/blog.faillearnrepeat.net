@@ -2,6 +2,7 @@
 title: Reducer organization - taking a step further
 description: Evolution of reducers in my Redux/NGRX apps that took place over the last two years
 date: 2019-02-10
+hideFromHome: true
 ---
 
 ## What are we gonna cover here?

@@ -1,0 +1,17 @@
+# News items displayed on the home page (ordered as listed, newest first).
+# `text` supports Markdown, including inline links like [PRAGMA](https://arxiv.org/abs/2604.08649).
+#
+# Example:
+# - date: "Apr 2026"
+#   text: "Released [PRAGMA](https://arxiv.org/abs/2604.08649), Revolut's foundation model family for financial data."
+
+- date: Jun 2026
+  text: Graduated from Skoltech with an MSc in Data Science (with distinction), supervised by [Alexey Zaytsev](https://scholar.google.com/citations?user=WfzzY4cAAAAJ)
+- date: Apr 2026
+  text: Joined Revolut Research to work on [PRAGMA](https://arxiv.org/abs/2604.08649), Revolut's foundation model family for financial data
+- date: Jan 2026
+  text: My first first-author paper, [Complexity-aware fine-tuning](https://arxiv.org/abs/2506.21220), accepted to [EACL 2026](https://2026.eacl.org/)
+- date: Sep 2025
+  text: Joined Mistral AI as an Applied Science Intern
+- date: Aug 2024
+  text: Left Meta to switch to machine learning, started an MSc in Data Science at Skoltech

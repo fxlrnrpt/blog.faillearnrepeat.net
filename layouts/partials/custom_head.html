@@ -5,7 +5,26 @@
      faillearnrepeat.net URL. */}}
 <link rel="canonical" href="{{ .Permalink }}" />
 
-{{/* Home-page specific styling (portrait and blog section caption). */}}
+{{/* Shared section heading/caption styling (used on home page and /blog/). */}}
+<style>
+  .section-heading {
+    margin-bottom: 0.15rem;
+  }
+
+  .section-caption {
+    margin: 0 0 1rem;
+    font-size: 0.8em;
+    color: #666;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .section-caption {
+      color: #aaa;
+    }
+  }
+</style>
+
+{{/* Home-page specific styling (portrait, publications, news, and blog link). */}}
 {{ if .IsHome }}
 <style>
   .author-photo {
@@ -17,20 +36,65 @@
     object-fit: cover;
   }
 
-  .blog-heading {
-    margin-bottom: 0.15rem;
+  ul.publications {
+    list-style-type: none;
+    padding: unset;
   }
 
-  .blog-caption {
-    margin: 0 0 1rem;
-    font-size: 0.8em;
+  ul.publications li {
+    display: flex;
+    margin-bottom: 0.85rem;
+  }
+
+  ul.publications li .pub-date {
+    flex: 0 0 130px;
+  }
+
+  .pub-body {
+    min-width: 0;
+  }
+
+  ul.publications li:last-child {
+    margin-bottom: 0;
+  }
+
+  .pub-meta,
+  .pub-note,
+  .pub-links {
+    font-size: 0.85em;
+  }
+
+  .pub-meta {
     color: #666;
   }
 
   @media (prefers-color-scheme: dark) {
-    .blog-caption {
+    .pub-meta {
       color: #aaa;
     }
+  }
+
+  ul.news-list {
+    list-style-type: none;
+    padding: unset;
+  }
+
+  ul.news-list li {
+    display: flex;
+    margin-bottom: 0.35rem;
+  }
+
+  ul.news-list li span {
+    flex: 0 0 130px;
+  }
+
+  .news-text p {
+    margin: 0;
+  }
+
+  .all-posts-link {
+    margin-top: 0.5rem;
+    font-size: 0.9em;
   }
 </style>
 {{ end }}

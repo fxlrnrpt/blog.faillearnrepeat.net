@@ -2,6 +2,7 @@
 title: Yet another guide to reduce boilerplate in your Redux (NGRX) app
 description: Several ways/tips/tricks/ancient black magic rituals to reduce boilerplate in our overwhelmed-with-boilerplate Redux (and NGRX!) apps
 date: 2019-01-04
+hideFromHome: true
 ---
 
 ## What are we gonna cover here?
