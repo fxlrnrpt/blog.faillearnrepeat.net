@@ -17,6 +17,14 @@ params:
   description: "AI research & engineering diary sponsored by life-long stochastic gradient descent"
   dateFormat: "Jan 02, 2006" # used by the home page and /blog/ list
   favicon: "images/favicon.png"
+  author:
+    name: "Andrey Goncharov"
+    image: "images/ava_small.jpg"
+    sameAs:
+      - "https://www.linkedin.com/in/faillearnrepeat/"
+      - "https://x.com/fxlrnrpt"
+      - "https://github.com/fxlrnrpt"
+      - "https://scholar.google.com/citations?user=gVWSh9kAAAAJ"
 
 markup:
   goldmark:

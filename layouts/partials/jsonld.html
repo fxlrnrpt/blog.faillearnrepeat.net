@@ -1,0 +1,146 @@
+{{- if ne .Kind "404" -}}
+  {{- $siteURL := .Site.Home.Permalink -}}
+  {{- $personID := printf "%s#person" $siteURL -}}
+  {{- $websiteID := printf "%s#website" $siteURL -}}
+  {{- $lang := .Site.LanguageCode | default "en-us" -}}
+  {{- $license := "https://creativecommons.org/licenses/by-nc-sa/4.0/" -}}
+
+  {{- $authorCfg := .Site.Params.author -}}
+  {{- $authorName := "Andrey Goncharov" -}}
+  {{- with $authorCfg.name }}{{ $authorName = . }}{{ end -}}
+
+  {{- $person := dict
+    "@type" "Person"
+    "@id" $personID
+    "name" $authorName
+    "url" $siteURL
+  -}}
+  {{- with $authorCfg.image -}}
+    {{- $person = merge $person (dict "image" (. | absURL)) -}}
+  {{- end -}}
+  {{- with $authorCfg.sameAs -}}
+    {{- $person = merge $person (dict "sameAs" .) -}}
+  {{- end -}}
+
+  {{- $website := dict
+    "@type" "WebSite"
+    "@id" $websiteID
+    "url" $siteURL
+    "name" .Site.Title
+    "description" .Site.Params.description
+    "inLanguage" $lang
+    "author" (dict "@id" $personID)
+    "license" $license
+  -}}
+
+  {{- $graph := slice $website $person -}}
+
+  {{- if .IsHome -}}
+    {{- $profilePage := dict
+      "@type" "ProfilePage"
+      "@id" $siteURL
+      "url" $siteURL
+      "name" .Site.Title
+      "description" .Site.Params.description
+      "inLanguage" $lang
+      "isPartOf" (dict "@id" $websiteID)
+      "mainEntity" (dict "@id" $personID)
+    -}}
+    {{- $items := slice -}}
+    {{- $pos := 0 -}}
+    {{- range (where .Site.RegularPages "Section" "blog") -}}
+      {{- if not .Params.hideFromHome -}}
+        {{- $pos = add $pos 1 -}}
+        {{- $items = $items | append (dict
+          "@type" "ListItem"
+          "position" $pos
+          "name" .Title
+          "url" .Permalink
+        ) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $postList := dict
+      "@type" "ItemList"
+      "@id" (printf "%s#blog-posts" $siteURL)
+      "name" "Blog"
+      "numberOfItems" (len $items)
+      "itemListElement" $items
+    -}}
+    {{- $graph = $graph | append $profilePage $postList -}}
+
+  {{- else if .IsSection -}}
+    {{- $listID := printf "%s#posts" .Permalink -}}
+    {{- $items := slice -}}
+    {{- range $i, $page := .Pages -}}
+      {{- $items = $items | append (dict
+        "@type" "ListItem"
+        "position" (add $i 1)
+        "name" $page.Title
+        "url" $page.Permalink
+      ) -}}
+    {{- end -}}
+    {{- $collectionPage := dict
+      "@type" "CollectionPage"
+      "@id" .Permalink
+      "url" .Permalink
+      "name" .Title
+      "description" (.Description | default .Site.Params.description)
+      "inLanguage" $lang
+      "isPartOf" (dict "@id" $websiteID)
+      "mainEntity" (dict "@id" $listID)
+    -}}
+    {{- $itemList := dict
+      "@type" "ItemList"
+      "@id" $listID
+      "name" .Title
+      "numberOfItems" (len $items)
+      "itemListElement" $items
+    -}}
+    {{- $breadcrumbs := dict
+      "@type" "BreadcrumbList"
+      "itemListElement" (slice
+        (dict "@type" "ListItem" "position" 1 "name" .Site.Title "item" $siteURL)
+        (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink)
+      )
+    -}}
+    {{- $graph = $graph | append $collectionPage $itemList $breadcrumbs -}}
+
+  {{- else if .IsPage -}}
+    {{- $desc := .Description | default (.Summary | plainify | chomp) -}}
+    {{- $article := dict
+      "@type" "BlogPosting"
+      "@id" (printf "%s#article" .Permalink)
+      "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+      "url" .Permalink
+      "headline" .Title
+      "description" $desc
+      "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+      "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+      "wordCount" .WordCount
+      "inLanguage" $lang
+      "author" (dict "@id" $personID)
+      "publisher" (dict "@id" $personID)
+      "isPartOf" (dict "@id" $websiteID)
+      "license" $license
+    -}}
+    {{- $blogSection := .Site.GetPage "/blog" -}}
+    {{- $blogTitle := "Blog" -}}
+    {{- $blogURL := printf "%sblog/" $siteURL -}}
+    {{- with $blogSection -}}
+      {{- $blogTitle = .Title -}}
+      {{- $blogURL = .Permalink -}}
+    {{- end -}}
+    {{- $breadcrumbs := dict
+      "@type" "BreadcrumbList"
+      "itemListElement" (slice
+        (dict "@type" "ListItem" "position" 1 "name" .Site.Title "item" $siteURL)
+        (dict "@type" "ListItem" "position" 2 "name" $blogTitle "item" $blogURL)
+        (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink)
+      )
+    -}}
+    {{- $graph = $graph | append $article $breadcrumbs -}}
+  {{- end -}}
+
+  {{- $payload := dict "@context" "https://schema.org" "@graph" $graph -}}
+  <script type="application/ld+json">{{ $payload | jsonify | safeJS }}</script>
+{{- end -}}

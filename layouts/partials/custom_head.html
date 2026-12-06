@@ -4,6 +4,7 @@
      baseURL and never carries a query string, so every variant points at the clean
      faillearnrepeat.net URL. */}}
 <link rel="canonical" href="{{ .Permalink }}" />
+{{ partial "jsonld.html" . }}
 
 {{/* Shared section heading/caption styling (used on home page and /blog/). */}}
 <style>
