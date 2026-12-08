@@ -6,7 +6,7 @@ title: ""
 
 Hey, I'm Andrey (Goncharov if you have a thing for last names)!
 
-Research engineer at Revolut. Part-time academic researcher (EACL '26). Previously, I worked as a software engineer at Meta, pivoted to ML, and interned at Mistral AI.
+Research engineer at Revolut. Part-time academic researcher (EACL '26). Incoming part-time PhD student at the University of Edinburgh. Previously, I worked as a software engineer at Meta, pivoted to ML, and interned at Mistral AI.
 
 I'm training [PRAGMA](https://arxiv.org/abs/2604.08649) - Revolut's foundation model family for financial data. My academic research focuses on knowledge representation and uncertainty estimation. I want to teach LLMs to say “I do not know”.<br>
 
