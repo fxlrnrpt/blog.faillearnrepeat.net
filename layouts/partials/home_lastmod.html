@@ -1,0 +1,37 @@
+{{- /* Computes the effective lastmod for the home page as the latest of:
+       - the home page's own .Lastmod (front matter `lastmod` or newest post),
+       - any dated entry in data/news.yaml,
+       - any dated entry in data/publications.yaml.
+       Returns a time.Time value. */ -}}
+{{- $months := dict
+  "Jan" "01" "Feb" "02" "Mar" "03" "Apr" "04" "May" "05" "Jun" "06"
+  "Jul" "07" "Aug" "08" "Sep" "09" "Oct" "10" "Nov" "11" "Dec" "12"
+-}}
+{{- $max := .Lastmod -}}
+{{- $entries := slice -}}
+{{- with .Site.Data.news }}{{ $entries = $entries | append . }}{{ end -}}
+{{- with .Site.Data.publications }}{{ $entries = $entries | append . }}{{ end -}}
+
+{{- range $entries -}}
+  {{- with .date -}}
+    {{- $raw := printf "%v" . | strings.TrimSpace -}}
+    {{- $parsed := false -}}
+    {{- if findRE `^\d{4}-\d{2}-\d{2}$` $raw -}}
+      {{- $parsed = time.AsTime $raw -}}
+    {{- else -}}
+      {{- $parts := split $raw " " -}}
+      {{- if eq (len $parts) 2 -}}
+        {{- $m := index $months (index $parts 0) -}}
+        {{- $y := index $parts 1 -}}
+        {{- if and $m (findRE `^\d{4}$` $y) -}}
+          {{- $parsed = time.AsTime (printf "%s-%s-01" $y $m) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if and $parsed ($parsed.After $max) -}}
+      {{- $max = $parsed -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $max -}}

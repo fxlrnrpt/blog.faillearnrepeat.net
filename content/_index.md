@@ -1,5 +1,6 @@
 ---
 title: ""
+lastmod: 2026-12-09
 ---
 
 <img class="author-photo" src="/images/ava_small.jpg" alt="Andrey Goncharov" width="120" height="120" fetchpriority="high">

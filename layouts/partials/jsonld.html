@@ -4,6 +4,10 @@
   {{- $websiteID := printf "%s#website" $siteURL -}}
   {{- $lang := .Site.LanguageCode | default "en-us" -}}
   {{- $license := "https://creativecommons.org/licenses/by-nc-sa/4.0/" -}}
+  {{- $months := dict
+    "Jan" "01" "Feb" "02" "Mar" "03" "Apr" "04" "May" "05" "Jun" "06"
+    "Jul" "07" "Aug" "08" "Sep" "09" "Oct" "10" "Nov" "11" "Dec" "12"
+  -}}
 
   {{- $authorCfg := .Site.Params.author -}}
   {{- $authorName := "Andrey Goncharov" -}}
@@ -15,8 +19,49 @@
     "name" $authorName
     "url" $siteURL
   -}}
+  {{- with $authorCfg.alternateName -}}
+    {{- $person = merge $person (dict "alternateName" .) -}}
+  {{- end -}}
+  {{- with $authorCfg.description -}}
+    {{- $person = merge $person (dict "description" .) -}}
+  {{- end -}}
+  {{- with $authorCfg.jobTitle -}}
+    {{- $person = merge $person (dict "jobTitle" .) -}}
+  {{- end -}}
+  {{- with $authorCfg.email -}}
+    {{- $person = merge $person (dict "email" (printf "mailto:%s" .)) -}}
+  {{- end -}}
   {{- with $authorCfg.image -}}
     {{- $person = merge $person (dict "image" (. | absURL)) -}}
+  {{- end -}}
+  {{- with $authorCfg.homeLocation -}}
+    {{- $person = merge $person (dict "homeLocation" (dict "@type" "Place" "name" .)) -}}
+  {{- end -}}
+  {{- with $authorCfg.worksFor -}}
+    {{- $org := dict "@type" (.type | default "Organization") "name" .name -}}
+    {{- with .url }}{{ $org = merge $org (dict "url" .) }}{{ end -}}
+    {{- $person = merge $person (dict "worksFor" $org) -}}
+  {{- end -}}
+  {{- with $authorCfg.affiliation -}}
+    {{- $affs := slice -}}
+    {{- range . -}}
+      {{- $org := dict "@type" (.type | default "Organization") "name" .name -}}
+      {{- with .url }}{{ $org = merge $org (dict "url" .) }}{{ end -}}
+      {{- $affs = $affs | append $org -}}
+    {{- end -}}
+    {{- $person = merge $person (dict "affiliation" $affs) -}}
+  {{- end -}}
+  {{- with $authorCfg.alumniOf -}}
+    {{- $alumni := slice -}}
+    {{- range . -}}
+      {{- $org := dict "@type" (.type | default "Organization") "name" .name -}}
+      {{- with .url }}{{ $org = merge $org (dict "url" .) }}{{ end -}}
+      {{- $alumni = $alumni | append $org -}}
+    {{- end -}}
+    {{- $person = merge $person (dict "alumniOf" $alumni) -}}
+  {{- end -}}
+  {{- with $authorCfg.knowsAbout -}}
+    {{- $person = merge $person (dict "knowsAbout" .) -}}
   {{- end -}}
   {{- with $authorCfg.sameAs -}}
     {{- $person = merge $person (dict "sameAs" .) -}}
@@ -36,6 +81,7 @@
   {{- $graph := slice $website $person -}}
 
   {{- if .IsHome -}}
+    {{- $homeLastmod := partial "home_lastmod.html" . -}}
     {{- $profilePage := dict
       "@type" "ProfilePage"
       "@id" $siteURL
@@ -45,7 +91,49 @@
       "inLanguage" $lang
       "isPartOf" (dict "@id" $websiteID)
       "mainEntity" (dict "@id" $personID)
+      "dateModified" ($homeLastmod.Format "2006-01-02T15:04:05Z07:00")
     -}}
+
+    {{- $pubItems := slice -}}
+    {{- $pubNodes := slice -}}
+    {{- range $i, $pub := .Site.Data.publications -}}
+      {{- $pubID := printf "%s#publication-%d" $siteURL (add $i 1) -}}
+      {{- $article := dict
+        "@type" "ScholarlyArticle"
+        "@id" $pubID
+        "name" ($pub.title | markdownify | plainify | chomp)
+        "headline" ($pub.title | markdownify | plainify | chomp)
+        "author" (dict "@id" $personID)
+      -}}
+      {{- with $pub.url -}}
+        {{- $article = merge $article (dict "url" . "sameAs" .) -}}
+      {{- end -}}
+      {{- with $pub.date -}}
+        {{- $raw := printf "%v" . | strings.TrimSpace -}}
+        {{- $parts := split $raw " " -}}
+        {{- if eq (len $parts) 2 -}}
+          {{- $m := index $months (index $parts 0) -}}
+          {{- $y := index $parts 1 -}}
+          {{- if and $m (findRE `^\d{4}$` $y) -}}
+            {{- $article = merge $article (dict "datePublished" (printf "%s-%s" $y $m)) -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $pubDescParts := slice -}}
+      {{- with $pub.venue }}{{ $pubDescParts = $pubDescParts | append (. | markdownify | plainify | chomp) }}{{ end -}}
+      {{- with $pub.note }}{{ $pubDescParts = $pubDescParts | append (. | markdownify | plainify | chomp) }}{{ end -}}
+      {{- if gt (len $pubDescParts) 0 -}}
+        {{- $article = merge $article (dict "description" (delimit $pubDescParts " — ")) -}}
+      {{- end -}}
+      {{- $pubNodes = $pubNodes | append $article -}}
+      {{- $listItem := dict
+        "@type" "ListItem"
+        "position" (add $i 1)
+        "item" (dict "@id" $pubID)
+      -}}
+      {{- $pubItems = $pubItems | append $listItem -}}
+    {{- end -}}
+
     {{- $items := slice -}}
     {{- $pos := 0 -}}
     {{- range (where .Site.RegularPages "Section" "blog") -}}
@@ -66,7 +154,22 @@
       "numberOfItems" (len $items)
       "itemListElement" $items
     -}}
-    {{- $graph = $graph | append $profilePage $postList -}}
+
+    {{- $graph = $graph | append $profilePage -}}
+    {{- if gt (len $pubItems) 0 -}}
+      {{- $pubList := dict
+        "@type" "ItemList"
+        "@id" (printf "%s#publications" $siteURL)
+        "name" "Selected Publications"
+        "numberOfItems" (len $pubItems)
+        "itemListElement" $pubItems
+      -}}
+      {{- $graph = $graph | append $pubList -}}
+      {{- range $pubNodes -}}
+        {{- $graph = $graph | append . -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $graph = $graph | append $postList -}}
 
   {{- else if .IsSection -}}
     {{- $listID := printf "%s#posts" .Permalink -}}
@@ -106,7 +209,7 @@
     {{- $graph = $graph | append $collectionPage $itemList $breadcrumbs -}}
 
   {{- else if .IsPage -}}
-    {{- $desc := .Description | default (.Summary | plainify | chomp) -}}
+    {{- $desc := .Description | default (.Summary | plainify | htmlUnescape | chomp) -}}
     {{- $article := dict
       "@type" "BlogPosting"
       "@id" (printf "%s#article" .Permalink)

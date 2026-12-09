@@ -1,0 +1,43 @@
+{{- $siteURL := .Site.Home.Permalink -}}
+{{- $bio := .RawContent | replaceRE `(?m)^<img[^>]*>\s*` "" | replaceRE `<br\s*/?>` "" | replaceRE `\]\(/cv\)` (printf "](%scv)" $siteURL) | strings.TrimSpace -}}
+# {{ .Site.Title }} — Full Site Text
+
+> {{ .Site.Params.author.description | default .Site.Params.description }}
+
+Canonical URL: {{ $siteURL }}
+LLMs index: {{ printf "%sllms.txt" $siteURL }}
+License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+## About
+
+{{ $bio }}
+
+## Selected Publications
+
+{{ range .Site.Data.publications -}}
+- {{ with .date }}**{{ . }}** — {{ end }}{{ if .url }}[{{ .title }}]({{ .url }}){{ else }}{{ .title }}{{ end }}{{ with .authors }} ({{ . }}){{ end }}{{ with .venue }} · *{{ . }}*{{ end }}{{ with .note }} — {{ . }}{{ end }}
+{{ end }}
+## News
+
+{{ range .Site.Data.news -}}
+- **{{ .date }}** — {{ .text }}
+{{ end }}
+## Blog Posts
+
+{{ range (where .Site.RegularPages "Section" "blog") -}}
+---
+
+### {{ .Title }}
+
+- **Published:** {{ .Date.Format "2006-01-02" }}
+- **URL:** {{ .Permalink }}
+{{- with .OutputFormats.Get "markdown" }}
+- **Markdown:** {{ .Permalink }}
+{{- end }}
+{{- with .Description }}
+- **Description:** {{ . | replaceRE `\s+` " " | strings.TrimSpace }}
+{{- end }}
+
+{{ .RawContent | strings.TrimSpace }}
+
+{{ end -}}

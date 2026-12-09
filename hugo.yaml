@@ -9,6 +9,43 @@ enableEmoji: true
 # No `permalinks:` block on purpose — preserves existing /blog/<slug>/ post URLs.
 disableKinds: ["taxonomy", "term"] # no tags; skip empty taxonomy pages
 
+mediaTypes:
+  text/markdown:
+    suffixes:
+      - md
+
+outputFormats:
+  markdown:
+    mediaType: text/markdown
+    baseName: index
+    isPlainText: true
+    rel: alternate
+  llms:
+    mediaType: text/plain
+    baseName: llms
+    isPlainText: true
+    notAlternative: true
+  llmsfull:
+    mediaType: text/plain
+    baseName: llms-full
+    isPlainText: true
+    notAlternative: true
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - markdown
+    - llms
+    - llmsfull
+  section:
+    - HTML
+    - RSS
+    - markdown
+  page:
+    - HTML
+    - markdown
+
 services:
   googleAnalytics:
     ID: "G-4B4QT8F1PR" # GA4 — carried over from the old HugoBlox config
@@ -19,7 +56,36 @@ params:
   favicon: "images/favicon.png"
   author:
     name: "Andrey Goncharov"
+    alternateName: "fxlrnrpt"
+    jobTitle: "Research Engineer"
+    email: "andrey@faillearnrepeat.net"
+    description: "Research engineer at Revolut working on PRAGMA (Revolut's foundation model family for financial data). Incoming part-time PhD student at the University of Edinburgh researching knowledge representation and uncertainty estimation in LLMs."
     image: "images/ava_small.jpg"
+    homeLocation: "London, UK"
+    worksFor:
+      name: "Revolut"
+      url: "https://www.revolut.com/"
+    affiliation:
+      - type: "CollegeOrUniversity"
+        name: "University of Edinburgh"
+        url: "https://www.ed.ac.uk/"
+    alumniOf:
+      - type: "CollegeOrUniversity"
+        name: "Skoltech"
+        url: "https://www.skoltech.ru/"
+      - type: "Organization"
+        name: "Meta"
+        url: "https://about.meta.com/"
+      - type: "Organization"
+        name: "Mistral AI"
+        url: "https://mistral.ai/"
+    knowsAbout:
+      - "Machine Learning"
+      - "Foundation Models"
+      - "Large Language Models"
+      - "Knowledge Representation"
+      - "Uncertainty Estimation"
+      - "Software Engineering"
     sameAs:
       - "https://www.linkedin.com/in/faillearnrepeat/"
       - "https://x.com/fxlrnrpt"

@@ -4,6 +4,12 @@
      baseURL and never carries a query string, so every variant points at the clean
      faillearnrepeat.net URL. */}}
 <link rel="canonical" href="{{ .Permalink }}" />
+{{- with .OutputFormats.Get "markdown" }}
+<link rel="alternate" type="text/markdown" href="{{ .Permalink }}" title="{{ $.Title | default $.Site.Title }} (Markdown)" />
+{{- end }}
+{{- if .IsHome }}
+<link rel="alternate" type="text/plain" href="{{ "llms.txt" | absURL }}" title="LLMs site index" />
+{{- end }}
 {{ partial "jsonld.html" . }}
 
 {{/* Shared section heading/caption styling (used on home page and /blog/). */}}
