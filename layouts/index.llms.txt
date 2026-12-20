@@ -1,0 +1,49 @@
+{{- $siteURL := .Site.Home.Permalink -}}
+{{- $author := .Site.Params.author -}}
+# {{ .Site.Title }}
+
+> {{ $author.description | default .Site.Params.description }}
+
+Canonical home: {{ $siteURL }}
+Markdown home: {{ printf "%sindex.md" $siteURL }}
+Full site text: {{ printf "%sllms-full.txt" $siteURL }}
+RSS feed: {{ printf "%sindex.xml" $siteURL }}
+License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+{{- with $author.email }}
+Contact: {{ . }}
+{{- end }}
+
+## Profile & Links
+
+- [Home (Markdown)]({{ printf "%sindex.md" $siteURL }}): Bio, research focus, selected publications, news, and featured posts
+- [All blog posts (Markdown)]({{ printf "%sblog/index.md" $siteURL }}): Complete archive of all blog posts
+- [CV]({{ printf "%scv" $siteURL }}): Curriculum vitae
+- [Google Scholar](https://scholar.google.com/citations?user=gVWSh9kAAAAJ): Full list of academic publications
+- [GitHub](https://github.com/fxlrnrpt): Open-source projects and talks
+- [LinkedIn](https://www.linkedin.com/in/faillearnrepeat/): Professional background
+- [X](https://x.com/fxlrnrpt): Short-form updates
+
+## Selected Publications
+
+{{ range .Site.Data.publications -}}
+- {{ if .url }}[{{ .title }}]({{ .url }}){{ else }}{{ .title }}{{ end }}: {{ with .venue }}{{ . }}{{ end }}{{ with .date }} ({{ . }}){{ end }}{{ with .authors }} — {{ . }}{{ end }}{{ with .note }} — {{ . }}{{ end }}
+{{ end }}
+## Recent News
+
+{{ range .Site.Data.news -}}
+- {{ .date }}: {{ .text }}
+{{ end }}
+## Blog Posts
+
+{{ range (where .Site.RegularPages "Section" "blog") -}}
+{{- $target := .Permalink -}}
+{{- with .OutputFormats.Get "markdown" }}{{ $target = .Permalink }}{{ end -}}
+{{- $desc := .Description | default (.Summary | plainify | htmlUnescape) | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- if gt (len $desc) 240 }}{{ $desc = printf "%s…" (substr $desc 0 240 | replaceRE `\s+\S*$` "" | strings.TrimRight " ,;:") }}{{ end -}}
+- [{{ .Title }}]({{ $target }}): ({{ .Date.Format "2006-01-02" }}){{ with $desc }} {{ . }}{{ end }}
+{{ end }}
+## Optional
+
+- [Full site Markdown dump]({{ printf "%sllms-full.txt" $siteURL }}): Complete text of the homepage, publications, news, and every blog post in a single file
+- [Sitemap]({{ printf "%ssitemap.xml" $siteURL }}): XML sitemap of all HTML pages
+- [RSS feed]({{ printf "%sindex.xml" $siteURL }}): Site-wide RSS feed

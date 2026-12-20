@@ -1,0 +1,112 @@
+{{/* Self-referencing canonical. The theme ships og:url but no rel=canonical, so
+     Google reported "Duplicate without user-selected canonical" for parameterised
+     variants left over from earlier host migrations. .Permalink is built from
+     baseURL and never carries a query string, so every variant points at the clean
+     faillearnrepeat.net URL. */}}
+<link rel="canonical" href="{{ .Permalink }}" />
+{{- with .OutputFormats.Get "markdown" }}
+<link rel="alternate" type="text/markdown" href="{{ .Permalink }}" title="{{ $.Title | default $.Site.Title }} (Markdown)" />
+{{- end }}
+{{- if .IsHome }}
+<link rel="alternate" type="text/plain" href="{{ "llms.txt" | absURL }}" title="LLMs site index" />
+{{- end }}
+{{ partial "jsonld.html" . }}
+
+{{/* Shared section heading/caption styling (used on home page and /blog/). */}}
+<style>
+  .section-heading {
+    margin-bottom: 0.15rem;
+  }
+
+  .section-caption {
+    margin: 0 0 1rem;
+    font-size: 0.8em;
+    color: #666;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .section-caption {
+      color: #aaa;
+    }
+  }
+</style>
+
+{{/* Home-page specific styling (portrait, publications, news, and blog link). */}}
+{{ if .IsHome }}
+<style>
+  .author-photo {
+    float: right;
+    width: 120px;
+    height: 120px;
+    margin: 0 0 1rem 1.25rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  ul.publications {
+    list-style-type: none;
+    padding: unset;
+  }
+
+  ul.publications li {
+    display: flex;
+    margin-bottom: 0.85rem;
+  }
+
+  ul.publications li .pub-date {
+    flex: 0 0 130px;
+  }
+
+  .pub-body {
+    min-width: 0;
+  }
+
+  ul.publications li:last-child {
+    margin-bottom: 0;
+  }
+
+  .pub-meta,
+  .pub-note,
+  .pub-links {
+    font-size: 0.85em;
+  }
+
+  .pub-meta {
+    color: #666;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .pub-meta {
+      color: #aaa;
+    }
+  }
+
+  ul.news-list {
+    list-style-type: none;
+    padding: unset;
+  }
+
+  ul.news-list li {
+    display: flex;
+    margin-bottom: 0.35rem;
+  }
+
+  ul.news-list li span {
+    flex: 0 0 130px;
+  }
+
+  .news-text p {
+    margin: 0;
+  }
+
+  .all-posts-link {
+    margin-top: 0.5rem;
+    font-size: 0.9em;
+  }
+</style>
+{{ end }}
+
+{{/* Google Analytics (GA4). Gated to production so local `hugo server`
+     (development environment) does not pollute analytics; `hugo` builds default
+     to production. */}}
+{{ if hugo.IsProduction }}{{ template "_internal/google_analytics.html" . }}{{ end }}

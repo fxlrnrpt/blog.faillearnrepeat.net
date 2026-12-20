@@ -1,0 +1,36 @@
+# Selected publications displayed on the home page (ordered as listed).
+# Markdown formatting and links ([text](https://...)) work in `title`, `authors`, `venue`, and `note`.
+# All fields except `title` are optional.
+#
+# Example:
+# - date: "Apr 2026"
+#   title: "PRAGMA: Revolut Foundation Model"
+#   url: "https://arxiv.org/abs/2604.08649"
+#   authors: "**Andrey Goncharov**, Co-author One"
+#   venue: "arXiv"
+#   note: "Short note with an [inline link](https://example.com)."
+#   links:
+#     - label: "arXiv"
+#       url: "https://arxiv.org/abs/2604.08649"
+#     - label: "Code"
+#       url: "https://github.com/..."
+
+- date: "Oct 2026"
+  title: "Recursive Offline Distillation via Entropy Gain Sampling and Answer Mixing"
+  url: "https://arxiv.org/abs/2610.20914"
+  venue: "In review for NAACL 2027"
+
+- date: "Apr 2026"
+  title: "PRAGMA: Revolut Foundation Model"
+  url: "https://arxiv.org/abs/2604.08649"
+  venue: "In review for NAACL 2027"
+
+- date: "Oct 2025"
+  title: "Language steering in latent space to mitigate unintended code-switching"
+  url: "https://arxiv.org/abs/2510.13849"
+  venue: "AINL 2026"
+
+- date: "Jun 2025"
+  title: "Complexity-aware fine-tuning"
+  url: "https://arxiv.org/abs/2506.21220"
+  venue: "EACL 2026"
