@@ -1,5 +1,5 @@
 ---
-title: Open-source ML homeworks with auto-tests - fundamental agorithms from first principles
+title: Open-source ML homeworks with auto-tests - fundamental algorithms from first principles
 date: 2026-03-21
 ---
 

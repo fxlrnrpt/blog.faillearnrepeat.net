@@ -30,14 +30,16 @@ License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 ### {{ .Title }}
 
 - **Published:** {{ .Date.Format "2006-01-02" }}
-- **URL:** {{ .Permalink }}
+- **URL:** {{ .Params.externalUrl | default .Permalink }}
+{{- if not .Params.externalUrl }}
 {{- with .OutputFormats.Get "markdown" }}
 - **Markdown:** {{ .Permalink }}
+{{- end }}
 {{- end }}
 {{- with .Description }}
 - **Description:** {{ . | replaceRE `\s+` " " | strings.TrimSpace }}
 {{- end }}
 
-{{ .RawContent | strings.TrimSpace }}
+{{ with .RawContent | strings.TrimSpace }}{{ . }}{{ else }}{{ with .Params.externalUrl }}External post — see URL above.{{ end }}{{ end }}
 
 {{ end -}}

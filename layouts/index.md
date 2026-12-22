@@ -29,8 +29,12 @@ Subscribe via [RSS]({{ printf "%sindex.xml" $siteURL }}) or [email](https://news
 
 {{ range (where .Site.RegularPages "Section" "blog") -}}
 {{- if not .Params.hideFromHome -}}
+{{- if .Params.externalUrl -}}
+- {{ .Date.Format "2006-01-02" }} — [{{ .Title }}]({{ .Params.externalUrl }}) (external)
+{{ else -}}
 {{- $mdURL := "" -}}
 {{- with .OutputFormats.Get "markdown" }}{{ $mdURL = .Permalink }}{{ end -}}
 - {{ .Date.Format "2006-01-02" }} — [{{ .Title }}]({{ .Permalink }}){{ with $mdURL }} ([Markdown]({{ . }})){{ end }}
+{{ end -}}
 {{ end -}}
 {{ end -}}

@@ -42,12 +42,15 @@ Cloudflare Pages is configured with:
 - `data/news.yaml` — dated News items shown on the home page (supports inline
   Markdown links in `text`).
 - `content/blog/<slug>/index.md` — one page bundle per post (`title`, `date`,
-  `description`, optional `hideFromHome: true`); post URLs are `/blog/<slug>/`.
+  `description`, optional `hideFromHome: true`, optional `externalUrl`); post
+  URLs are `/blog/<slug>/` (or the external URL when `externalUrl` is set).
 - `layouts/` — overrides: `index.html` (home = intro, Selected Publications,
   News, filtered Blog list + link to `/blog/`), `blog/list.html` (dedicated
-  `/blog/` page showing all posts), `partials/post_item.html` (shared post row),
-  `partials/custom_head.html` (canonical, custom styles, Analytics in
-  production), `partials/footer.html` (CC BY-NC-SA + RSS).
+  `/blog/` page showing all posts), `blog/single.html` (handles external post
+  redirects), `_default/rss.xml` (RSS feed supporting external link posts),
+  `partials/post_item.html` (shared post row), `partials/custom_head.html`
+  (canonical, custom styles, Analytics in production), `partials/footer.html`
+  (CC BY-NC-SA + RSS).
 - `static/_redirects` — path redirects applied by Cloudflare Pages.
 
 ## Writing a post
@@ -64,6 +67,26 @@ hideFromHome: false # optional; set to true to show only on /blog/
 ```
 
 Put images alongside it in the same folder and reference them by filename.
+
+### Linking to an external post
+
+Create `content/blog/my-external-post/index.md` (or `content/blog/my-external-post.md`) with `externalUrl`:
+
+```yaml
+---
+title: My external post title
+date: 2026-12-22
+externalUrl: https://example.com/my-post
+description: Optional summary shown in RSS, Markdown, and llms.txt.
+hideFromHome: false # optional; set to true to show only on /blog/
+---
+
+Optional short note or excerpt (included in RSS and llms-full.txt if provided).
+```
+
+External posts link directly to `externalUrl` in the home page list, `/blog/`,
+RSS feeds (`/index.xml` and `/blog/index.xml`), JSON-LD, Markdown outputs, and
+`llms.txt` / `llms-full.txt`, and are excluded from `sitemap.xml`.
 
 ## License
 

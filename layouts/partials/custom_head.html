@@ -3,9 +3,15 @@
      variants left over from earlier host migrations. .Permalink is built from
      baseURL and never carries a query string, so every variant points at the clean
      faillearnrepeat.net URL. */}}
+{{- with .Params.externalUrl }}
+<link rel="canonical" href="{{ . }}" />
+<meta name="robots" content="noindex" />
+<meta http-equiv="refresh" content="0; url={{ . }}" />
+{{- else }}
 <link rel="canonical" href="{{ .Permalink }}" />
 {{- with .OutputFormats.Get "markdown" }}
 <link rel="alternate" type="text/markdown" href="{{ .Permalink }}" title="{{ $.Title | default $.Site.Title }} (Markdown)" />
+{{- end }}
 {{- end }}
 {{- if .IsHome }}
 <link rel="alternate" type="text/plain" href="{{ "llms.txt" | absURL }}" title="LLMs site index" />
@@ -24,8 +30,17 @@
     color: #666;
   }
 
+  .external-post::after {
+    content: "\2197";
+    display: inline-block;
+    margin-left: 0.25em;
+    font-size: 0.8em;
+    color: #666;
+  }
+
   @media (prefers-color-scheme: dark) {
-    .section-caption {
+    .section-caption,
+    .external-post::after {
       color: #aaa;
     }
   }

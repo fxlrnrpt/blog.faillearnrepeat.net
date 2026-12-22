@@ -36,8 +36,10 @@ Contact: {{ . }}
 ## Blog Posts
 
 {{ range (where .Site.RegularPages "Section" "blog") -}}
-{{- $target := .Permalink -}}
-{{- with .OutputFormats.Get "markdown" }}{{ $target = .Permalink }}{{ end -}}
+{{- $target := .Params.externalUrl | default .Permalink -}}
+{{- if not .Params.externalUrl -}}
+  {{- with .OutputFormats.Get "markdown" }}{{ $target = .Permalink }}{{ end -}}
+{{- end -}}
 {{- $desc := .Description | default (.Summary | plainify | htmlUnescape) | replaceRE `\s+` " " | strings.TrimSpace -}}
 {{- if gt (len $desc) 240 }}{{ $desc = printf "%s…" (substr $desc 0 240 | replaceRE `\s+\S*$` "" | strings.TrimRight " ,;:") }}{{ end -}}
 - [{{ .Title }}]({{ $target }}): ({{ .Date.Format "2006-01-02" }}){{ with $desc }} {{ . }}{{ end }}

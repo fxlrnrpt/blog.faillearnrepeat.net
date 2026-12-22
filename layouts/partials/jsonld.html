@@ -1,4 +1,4 @@
-{{- if ne .Kind "404" -}}
+{{- if and (ne .Kind "404") (not .Params.externalUrl) -}}
   {{- $siteURL := .Site.Home.Permalink -}}
   {{- $personID := printf "%s#person" $siteURL -}}
   {{- $websiteID := printf "%s#website" $siteURL -}}
@@ -143,7 +143,7 @@
           "@type" "ListItem"
           "position" $pos
           "name" .Title
-          "url" .Permalink
+          "url" (.Params.externalUrl | default .Permalink)
         ) -}}
       {{- end -}}
     {{- end -}}
@@ -179,7 +179,7 @@
         "@type" "ListItem"
         "position" (add $i 1)
         "name" $page.Title
-        "url" $page.Permalink
+        "url" ($page.Params.externalUrl | default $page.Permalink)
       ) -}}
     {{- end -}}
     {{- $collectionPage := dict

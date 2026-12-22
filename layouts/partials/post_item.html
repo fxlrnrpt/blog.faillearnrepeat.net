@@ -6,5 +6,9 @@
       </time>
     </i>
   </span>
+  {{- with .Params.externalUrl }}
+  <a href="{{ . }}" class="external-post" rel="external">{{ $.Title }}</a>
+  {{- else }}
   <a href="{{ .Permalink }}">{{ .Title }}</a>
+  {{- end }}
 </li>
