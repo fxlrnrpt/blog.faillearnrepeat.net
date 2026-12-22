@@ -2,6 +2,7 @@
 title: I failed my Anthropic interview and came to tell you all about it so you don't have to
 date: 2025-02-12
 lastmod: 2026-12-20
+hideFromHome: true
 ---
 
 In early 2025, mid-transition from SWE to ML, I interviewed for the [Anthropic Fellows Program](https://alignment.anthropic.com/2024/anthropic-fellows-program/).
